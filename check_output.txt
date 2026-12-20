@@ -1,0 +1,51 @@
+PC-012102 Certified Verification Suite
+============================================================
+[T1] PASS  proj_err/(eps)<= 0.353553390594 (<0.5), SU(3) ReTr/3 in [-1/2,1], shot ratio=9/16
+     eps=1e-1: hadamard_R2=2,952  direct_R3/2=1,660
+     eps=1e-2: hadamard_R2=295,111  direct_R3/2=166,000
+     eps=1e-3: hadamard_R2=29,511,036  direct_R3/2=16,599,958
+     eps=1e-4: hadamard_R2=2,951,103,564  direct_R3/2=1,659,995,755
+[T2] PASS  D_tri(418)=1018242071164432555 (b=60), D_sq/D_tri-> 62, init_Lam0(B1,E_E=10,eta=1e-2)=478
+     B1-YM   L=   8 a=0.10 g=[1.86395233,1.86395234] T=1.0 nf=0: J=139 Delta=19 K=2504 err<=1.26508e-4 b_d=81 b_r=102 Q_d=124416 Q_r=156672
+     B2-nf2  L=  16 a=0.05 g=[1.72056124,1.72056125] T=2.0 nf=2: J=889 Delta=23 K=19560 err<=1.04190e-4 b_d=105 b_r=126 Q_d=1314816 Q_r=1572864
+     B3-nf2  L=1000 a=0.01 g=[1.36737228,1.36737229] T=10.0 nf=2: J=31673 Delta=35 K=1076884 err<=9.86727e-5 b_d=151 b_r=174 Q_d=459000000000 Q_r=528000000000
+     B3-g10  L=1000 a=0.01 g=10 T=10.0 nf=2: J=6480 Delta=35 K=220322 err<=2.22735e-5 b_d=133 b_r=150 Q_d=405000000000 Q_r=456000000000
+[T3] PASS  rows=12288/12288, K_err=0, b_err=0, max_tail_diff=0.000e+00, f64_dim_loss_K=232 (b=54)
+     gz_sha256=e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff
+     raw_sha256=7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9
+     max(links*tail_{k>=801}/W) <= 6.17784e-59
+     weyl W(t)*t^4*e^-t/(sqrt(3)*pi) at t=0.01: [0.999999999999, 1.000000000001]
+     weyl W(t)*t^4*e^-t/(sqrt(3)*pi) at t=0.003: [0.999999999999, 1.000000000001]
+     weyl W(t)*t^4*e^-t/(sqrt(3)*pi) at t=0.001: [0.999999999999, 1.000000000001]
+     shard 0 N= 8: K=[15, 390] b=[24, 60] tot_q=[36864, 92160] max_tail=1.550904e-04 max_last=1.635430e-62
+     shard 1 N=12: K=[16, 397] b=[24, 60] tot_q=[124416, 311040] max_tail=1.558830e-04 max_last=5.519577e-62
+     shard 2 N=16: K=[16, 401] b=[24, 60] tot_q=[294912, 737280] max_tail=1.561962e-04 max_last=1.308344e-61
+     shard 3 N=24: K=[16, 408] b=[24, 60] tot_q=[995328, 2488320] max_tail=1.547585e-04 max_last=4.415662e-61
+     shard 4 N=32: K=[17, 412] b=[25, 60] tot_q=[2457600, 5898240] max_tail=1.557972e-04 max_last=1.046675e-60
+     shard 5 N=48: K=[17, 418] b=[25, 60] tot_q=[8294400, 19906560] max_tail=1.543502e-04 max_last=3.532530e-60
+     arb N=48 j=   0 t=0.001 eps=0.1: K_cert=341 b=58
+     arb N=48 j=1984 t=0.001 eps=0.0001: K_cert=418 b=60
+     arb N=48 j=  63 t=0.316228 eps=0.1: K_cert=17 b=25
+     arb N=48 j=2047 t=0.316228 eps=0.0001: K_cert=22 b=28
+[T4] PASS  pi^2/8 in [1.233700550136, 1.233700550137], sharp_dE1=25/3, counts=[54, 364, 50, 8, 8, 17, 100, 15]
+     HO_id_err=4.729e-14, ord_id_err=8.327e-15, S2_5term_ratio=7.8234
+     L=   8: row_l1=10 l2 in [8.29085936,8.29085937] ratio in [1.20614758,1.20614759]
+     L=  16: row_l1=36 l2 in [29.36529789,29.36529790] ratio in [1.22593682,1.22593683]
+     L=  32: row_l1=136 l2 in [110.42214009,110.42214010] ratio in [1.23163706,1.23163707]
+     L=1000: row_l1=125250 l2 in [101524.01066418,101524.01066419] ratio in [1.23369830,1.23369831]
+     axial L=   8 g=1.9 eps=1e-2: nA_yao=43 nA_infid=44 nA_L2=53 (delta=+10)
+     axial L=  16 g=1.5 eps=1e-3: nA_yao=55 nA_infid=55 nA_L2=67 (delta=+12)
+     axial L=  32 g=1.3 eps=1e-3: nA_yao=63 nA_infid=64 nA_L2=76 (delta=+13)
+     axial L=1000 g=1.0 eps=1e-3: nA_yao=107 nA_infid=108 nA_L2=120 (delta=+13)
+[T5] PASS  DS26 hop=[13872, 9248, 75] plaq=[1470021852266496, 290374686867456, 1062882]
+     R_quoted in [1383052730.469135,1383052730.469136], R_q^(3/2) in [5.143492460e+13 .. 5.143492461e+13]
+     R_tight  in [273195601.080323,273195601.080324], R_t^(3/2) in [4.515548936e+12 .. 4.515548937e+12]
+     RESOs m_pi*10fm in [7.07305152,7.07305153], exp(-m_pi*10fm)<=8.47643e-4
+     RESOs L(exp<=1e-3): mpi->[9.766301,9.766302] fm, 10MeV->[136.308649,136.308650] fm
+     RS Nrot_1e10_eps1e-3: [129.5551, 129.5552] T/rot
+     RS Nrot_1e27_eps1e-3: [298.9735, 298.9736] T/rot
+     RS Nrot_1e40_eps1e-3: [428.5287, 428.5288] T/rot
+     RS Nrot_1e50_eps1e-3: [528.1865, 528.1866] T/rot
+[TAMPER] PASS  6/6 mutations rejected
+[HYGIENE] PASS  privacy_hits=0 (scanned 7 files incl. gz), trailing_ws=0
+SUMMARY_JSON {"problem":"PC-012102","claim_type":"partial_result","status":"PASS","rows_verified":12288,"tamper_tests_passed":6,"privacy_hits":0,"trailing_ws":0,"data_gz_sha256":"e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff","data_raw_sha256":"7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9"}

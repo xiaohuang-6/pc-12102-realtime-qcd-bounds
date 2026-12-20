@@ -1,0 +1,121 @@
+{
+  "problem": "PC-012102",
+  "problem_number": 12102,
+  "title": "Certified error budget, non-asymptotic SU(3) electric-basis truncation bounds, 12,288-row heat-kernel audit, and axial-gauge QCD errata (partial result)",
+  "claim_type": "partial_result",
+  "which_open_part": "Establishes (1) Theorem 1: an end-to-end additive error budget in renormalized observable units (exposing Z_O^{-1} error and Z_O^{-2} shot amplification), exact normalized-state projection bound sqrt(2)*eta, exact SU(3) Re Tr(U)/3 range [-1/2, 1] (9/16 direct-vs-Hadamard shot ratio), and explicit 95%-confidence Hoeffding shot counts; (2) Theorem 2: an explicit non-asymptotic (3+1)D SU(3) Kogut-Susskind staggered-QCD electric-basis Hamiltonian-truncation theorem extending Tong et al. (arXiv:2110.06942) with rigorous block-commutator A_direct bound, exact closed-form Peter-Weyl polynomials D_tri(K) and D_sq(L) (D_sq/D_tri -> 62), Markov initial-state cutoff Lambda_0, and 1-loop QCD benchmark K_tilde = 1,076,884 at V=(10 fm)^3, a=0.01 fm, T=10 fm, n_f=2, eps=1e-3; (3) Theorem 3: a full 12,288-row audit of data/pc12102_audit_summary.json.gz (0 arithmetic mismatches, float64 dim loss at K=232, certified k>=801 tail <= 6.17784e-59, exact shifted Weyl heat-kernel asymptotic W(t)t^4 e^{-t}/(sqrt(3)pi) -> 1, and explicit physical gaps); (4) Theorem 4: certified errata and exact fixes for arXiv:2608.16783v2 (PRD 114, 094507 (2026)) covering the Dirichlet Green's function l^1 vs l^2 norm defect (ratio -> pi^2/8), x_3=0 boundary omission, sharp Delta E_1=25/3, infidelity-vs-L^2-norm +10 to +13 qubit/component deficit (eps_p = eps^2/8), and the fatal SL(2,R) operator-factorization defect in H_{A Pi A Pi} (x_3=x_3') with exact constant-b_0 and symmetric O-linear 5-term and 9/17-term replacements; and (5) Theorem 5: exact Davoudi-Stryker 2026 Table 1 recounts, RKP24 comparison, certified RESOs finite-volume bounds (arXiv:2506.06511v2), and Ross-Selinger 2016 logarithmic T-gate synthesis factors. Does NOT bound non-perturbative continuum discretization errors epsilon_a or general hadron/scattering/thermal state-preparation costs.",
+  "main_results": {
+    "theorem1_error_budget_and_shots": {
+      "proj_error_over_eps_at_eps_over_8": "[0.353553390593, 0.353553390594]",
+      "su3_re_tr_U_over_3_range": "[-1/2, 1]",
+      "direct_over_hadamard_shot_ratio": "9/16",
+      "shots_eps_1e-3_95pct_hadamard_R2": 29511036,
+      "shots_eps_1e-3_95pct_direct_R3_2": 16599958
+    },
+    "theorem2_nonasymptotic_su3_ks_truncation": {
+      "D_tri_418_exact": "1018242071164432555",
+      "D_tri_418_bits": 60,
+      "D_sq_over_D_tri_asymp": 62,
+      "markov_init_Lambda0_B1_EE10_eta1e-2": 478,
+      "B1_YM_L8_a0.10_T1.0_nf0": {"g_a": "[1.86395233, 1.86395234]", "J": 139, "Delta": 19, "K_tilde": 2504, "err_upper": "1.26508e-4", "b_dense": 81, "b_reg": 102, "Q_dense": 124416, "Q_reg": 156672},
+      "B2_nf2_L16_a0.05_T2.0_nf2": {"g_a": "[1.72056124, 1.72056125]", "J": 889, "Delta": 23, "K_tilde": 19560, "err_upper": "1.04190e-4", "b_dense": 105, "b_reg": 126, "Q_dense": 1314816, "Q_reg": 1572864},
+      "B3_nf2_L1000_a0.01_T10.0_nf2": {"g_a": "[1.36737228, 1.36737229]", "J": 31673, "Delta": 35, "K_tilde": 1076884, "err_upper": "9.86727e-5", "b_dense": 151, "b_reg": 174, "Q_dense": 459000000000, "Q_reg": 528000000000},
+      "B3_g10_L1000_a0.01_T10.0_nf2": {"g_a": "10", "J": 6480, "Delta": 35, "K_tilde": 220322, "err_upper": "2.22735e-5", "b_dense": 133, "b_reg": 150, "Q_dense": 405000000000, "Q_reg": 456000000000}
+    },
+    "theorem3_archive_audit": {
+      "rows_verified": 12288,
+      "K_mismatches": 0,
+      "link_qubits_mismatches": 0,
+      "max_tail_diff": "0.000e+00",
+      "first_float64_dim_loss_K": 232,
+      "first_float64_dim_loss_b": 54,
+      "max_links_tail_k_ge_801_over_W_upper": "6.17784e-59",
+      "weyl_ratio_e_minus_t_t_0.001": "[0.999999999999, 1.000000000001]",
+      "disqualified_as_standalone_continuum_realtime_bound": true
+    },
+    "theorem4_errata_2608_16783v2": {
+      "greens_l1_over_l2_asymptote_pi2_over_8": "[1.233700550136, 1.233700550137]",
+      "greens_l1_over_l2_L1000": "[1.23369830, 1.23369831]",
+      "su3_index_counts_verified": [54, 364, 50, 8, 8, 17, 100, 15],
+      "sharp_Delta_E1_coeff": "25/3",
+      "axial_nA_L1000_g1.0_eps1e-3_yao_vs_infid_vs_L2": [107, 108, 120],
+      "axial_L2_minus_yao_delta_nA_L8_16_32_1000": [10, 12, 13, 13],
+      "sl2r_eq59_linear_converges_to_O_squared": true,
+      "symmetric_5term_HO_id_err": "4.729e-14",
+      "b_eq_e_c_eq_d_ordering_id_err": "8.327e-15",
+      "symmetric_5term_ratio_0.02_to_0.01": "7.8234"
+    },
+    "theorem5_cross_paradigm_and_fv": {
+      "DS26_hopping_quoted_tight_svd": [13872, 9248, 75],
+      "DS26_plaquette_quoted_tight_svd": [1470021852266496, 290374686867456, 1062882],
+      "R_quoted": "[1383052730.469135, 1383052730.469136]",
+      "R_quoted_3_2": "[5.143492460e+13, 5.143492461e+13]",
+      "R_tight": "[273195601.080323, 273195601.080324]",
+      "R_tight_3_2": "[4.515548936e+12, 4.515548937e+12]",
+      "RESOs_m_pi_10fm": "[7.07305152, 7.07305153]",
+      "RESOs_exp_minus_mpi_10fm_upper": "8.47643e-4",
+      "RESOs_L_fm_exp_1e-3_mpi": "[9.766301, 9.766302]",
+      "RESOs_L_fm_exp_1e-3_epsE_10MeV": "[136.308649, 136.308650]",
+      "RS_T_per_rot_Nrot_1e27_eps1e-3": "[298.9735, 298.9736]"
+    }
+  },
+  "honest_limits": [
+    "Does not derive a non-perturbative rigorous bound on the continuum lattice-spacing discretization error epsilon_a (Symanzik O(a^p) matrix elements) for dynamical (3+1)D QCD.",
+    "Does not bound fault-tolerant preparation costs for general physical hadron, nucleus, scattering, or thermal initial states; concrete zero-prep benchmarks use the strong-coupling vacuum |0> (Lambda_0 = 0), and general states retain epsilon_prep and Lambda_0 explicitly.",
+    "Theorem 2's explicit non-asymptotic dynamical truncation cutoff K_tilde relies on worst-case Lieb-Robinson/Dyson-series operator norms and scales as O((T_phys/a) ln(1/(a Lambda_QCD))); tighter energy-constrained real-time bounds remain open.",
+    "The audited 12,288-row SU(3) heat-kernel archive is an illustrative static envelope and omits dynamical leakage, fermions, gauge fixing, gate synthesis, renormalization, discretization, and finite-volume errors.",
+    "Finite-volume RESOs bounds (arXiv:2506.06511v2) rely on effective-theory Feynman-diagram expansions without boost-averaging suppression factors; non-perturbative finite-volume constants and full QEC code-distance/magic-state-factory layouts remain open."
+  ],
+  "verification": {
+    "script": "verify.sh",
+    "output": "check_output.txt",
+    "precision": "python-flint arb 80 decimal digits with exact arf.man_exp() rational outward rounding, exact sympy, and exact integers/fractions.Fraction",
+    "data_archive": "data/pc12102_audit_summary.json.gz",
+    "data_gz_sha256": "e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff",
+    "data_raw_sha256": "7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9",
+    "tamper_tests_passed": 6
+  },
+  "references": [
+    "https://arxiv.org/abs/2507.15840",
+    "https://doi.org/10.1140/epjs/s11734-026-02313-y",
+    "https://arxiv.org/abs/2608.21258",
+    "https://arxiv.org/abs/2608.16783",
+    "https://doi.org/10.1103/64qx-5xts",
+    "https://arxiv.org/abs/2110.06942",
+    "https://doi.org/10.22331/q-2022-09-22-816",
+    "https://arxiv.org/abs/2107.12769",
+    "https://arxiv.org/abs/2405.10416",
+    "https://doi.org/10.1103/PRXQuantum.5.040347",
+    "https://arxiv.org/abs/2506.06511",
+    "https://arxiv.org/abs/1403.2975",
+    "https://doi.org/10.26421/QIC16.11-12-1",
+    "https://arxiv.org/abs/2605.20417",
+    "https://arxiv.org/abs/2604.24896",
+    "https://arxiv.org/abs/2107.01166",
+    "https://doi.org/10.1103/PhysRevD.104.094519",
+    "https://arxiv.org/abs/2203.02823",
+    "https://doi.org/10.1103/PhysRevLett.129.051601",
+    "https://arxiv.org/abs/2506.16559",
+    "https://doi.org/10.1103/PhysRevD.11.395",
+    "https://doi.org/10.1103/PhysRevA.73.022328",
+    "https://arxiv.org/abs/1912.08854",
+    "https://doi.org/10.1103/PhysRevX.11.011020",
+    "https://doi.org/10.22331/q-2023-12-20-1213",
+    "https://arxiv.org/abs/2102.07855",
+    "https://doi.org/10.1103/PhysRevD.103.094501",
+    "https://arxiv.org/abs/1111.3633",
+    "https://doi.org/10.1126/science.1217069",
+    "https://arxiv.org/abs/2507.01089",
+    "https://doi.org/10.1103/t9b1-2vmh"
+  ],
+  "files": [
+    "README.md",
+    "proof.md",
+    "verify.py",
+    "verify.sh",
+    "check_output.txt",
+    "log.md",
+    "candidate.json",
+    "data/pc12102_audit_summary.json.gz"
+  ]
+}
