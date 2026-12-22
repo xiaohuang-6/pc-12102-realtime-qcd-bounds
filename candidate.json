@@ -3,7 +3,7 @@
   "problem_number": 12102,
   "title": "Certified conditional error budget, non-asymptotic SU(3) electric-basis truncation bounds, 12,288-row heat-kernel audit, and axial-gauge QCD errata (partial result)",
   "claim_type": "partial_result",
-  "which_open_part": "Establishes (1) Theorem 1: a conditional end-to-end additive error budget in renormalized observable units (exposing Z_O^{-1} error and Z_O^{-2} shot amplification), exact normalized-state projection bound sqrt(2)*eta, exact SU(3) Re Tr(U)/3 range [-1/2, 1] (9/16 direct-vs-Hadamard shot ratio), and explicit 95%-confidence Hoeffding shot counts; (2) Theorem 2 & 2b: an explicit non-asymptotic (3+1)D SU(3) Kogut-Susskind staggered-QCD electric-basis truncation theorem extending Tong et al. (arXiv:2110.06942) via shifted H'=H-C I (C=6N_P/(a g^2)) with exact global-phase cancellation on the initial support and unshifted commutator C[Pi,H'] noted, plus a sharper direct Duhamel comparison with PHP+QHQ (sufficient B3-nf2 cutoffs K_tilde=1,076,884 in Thm 2, K_dir=43,090 in Thm 2b, and K=50,000 already sufficient), exact Peter-Weyl polynomials D_tri(K) and D_sq(L) (D_sq/D_tri -> 62), and Markov initial-state cutoff Lambda_0; (3) Theorem 3: a full 12,288-row audit of data/pc12102_audit_summary.json.gz (0 arithmetic mismatches, float64 dim loss at K=232, certified k>=801 tail <= 6.17784e-59, exact shifted Weyl heat-kernel asymptotic W(t)t^4 e^{-t}/(sqrt(3)pi) -> 1, and explicit physical gaps); (4) Theorem 4: certified canonical operator-algebra errata and conditional resource estimates for arXiv:2608.16783v2 (PRD 114, 094507 (2026)) covering the Dirichlet Green's function l^1 vs l^2 norm defect (ratio -> pi^2/8), x_3=0 boundary omission, sufficient Delta E_1=25/3 and tighter color-triplet Casimir bound 16/3, mutual disturbance of non-commuting P_A and P_Pi, conditional +10 to +13 (+9 to +12 for 16/3, kappa, eps^2/8) qubit/component estimates under the stated L^2 error metric, and the fatal SL(2,R) operator-factorization defect in H_{A Pi A Pi} (x_3=x_3') with exact canonical constant-b_0, symmetric O-linear 5-term, and 9/17-term replacements plus finite-matrix ordering correction -[X_b,P_b][X_c,P_c]/2; and (5) Theorem 5: exact Davoudi-Stryker 2026 Table 1 recounts, RKP24 comparison, exact Eq. (6) complex square-root single-mode RESOs factors (arXiv:2506.06511v2) with explicit two-pion bubble kinematics, and Ross-Selinger 2016 leading T-gate synthesis factors. Does NOT bound non-perturbative continuum discretization errors epsilon_a, general hadron/scattering/thermal state-preparation costs, full multi-diagram observable finite-volume errors epsilon_L, or finite-register encoding errors epsilon_digit in axial gauge.",
+  "which_open_part": "Establishes (1) Theorem 1: a conditional end-to-end additive error budget in renormalized observable units (exposing Z_O^{-1} error and Z_O^{-2} shot amplification), exact normalized-state projection bound sqrt(2)*eta, exact SU(3) Re Tr(U)/3 range [-1/2, 1] (9/16 direct-vs-Hadamard shot ratio), and explicit 95%-confidence Hoeffding shot counts; (2) Theorem 2 & 2b: an explicit non-asymptotic (3+1)D SU(3) Kogut-Susskind staggered-QCD electric-basis truncation theorem extending Tong et al. (arXiv:2110.06942) via shifted H'=H-C I (C=6N_P/(a g^2)) with exact global-phase cancellation on the initial support and unshifted commutator C[Pi,H'] noted, plus a sharper direct Duhamel comparison with PHP+QHQ retaining its finite geometric-tail inequality (sufficient B3-nf2 cutoffs K_tilde=1,076,884 in Thm 2, K_dir=43,090 in Thm 2b, and K=50,000 already sufficient), Stirling direct-cutoff scaling K-Lambda_0 = e x + (c-1/2) log x + O(1) for growing x with B/eps=Theta(x^c) (c>1/2) vs log(B/eps)/log log(B/eps) at fixed x and B/eps->inf, exact Peter-Weyl polynomials D_tri(K) and D_sq(L) (D_sq/D_tri -> 62), and Markov initial-state cutoff Lambda_0; (3) Theorem 3: a full 12,288-row audit of data/pc12102_audit_summary.json.gz (0 arithmetic mismatches, float64 dim loss at K=232, certified k>=801 tail <= 6.17784e-59, exact shifted Weyl heat-kernel asymptotic W(t)t^4 e^{-t}/(sqrt(3)pi) -> 1, and explicit physical gaps); (4) Theorem 4: certified canonical operator-algebra errata and conditional resource estimates for arXiv:2608.16783v2 (PRD 114, 094507 (2026)) covering the Dirichlet Green's function l^1 vs l^2 norm defect (ratio -> pi^2/8), x_3=0 boundary omission, sufficient Delta E_1=25/3 and tighter color-triplet Casimir bound 16/3, mutual disturbance of non-commuting P_A and P_Pi, conditional +10 to +13 (+9 to +12 for 16/3, kappa, eps^2/8) qubit/component estimates under the stated L^2 error metric, and the fatal SL(2,R) operator-factorization defect in H_{A Pi A Pi} (x_3=x_3') restricted to self-adjoint O strongly commuting with x and p (noting A^b Pi^b is nonsymmetric), exact Delta=-h<0 opposite-sign leading terms (+2 sqrt(2) lambda(lambda^2-1) h^{3/2} and -2 sqrt(2) lambda(lambda^2-1) h^{3/2}), and exact canonical constant-b_0, symmetric O-linear 5-factor (canonical rescaling or adjusted shear exp(-i q^2/(2 alpha)) for q=alpha p; fixed-fiber SL(2,R) matrix order O(Delta^3)), and 9/17-term replacements (formal orders) plus finite-matrix ordering correction -[X_b,P_b][X_c,P_c]/2; and (5) Theorem 5: exact Davoudi-Stryker 2026 Table 1 recounts, RKP24 comparison, exact Eq. (6) complex square-root single-mode RESOs factors (arXiv:2506.06511v2) with explicit two-pion bubble kinematics, and Ross-Selinger 2016 leading T-gate synthesis factors. Does NOT bound non-perturbative continuum discretization errors epsilon_a, general hadron/scattering/thermal state-preparation costs, full multi-diagram observable finite-volume errors epsilon_L, or finite-register encoding errors epsilon_digit in axial gauge.",
   "main_results": {
     "theorem1_error_budget_and_shots": {
       "proj_error_over_eps_at_eps_over_8": "[0.353553390593, 0.353553390594]",
@@ -17,6 +17,12 @@
       "D_tri_418_bits": 60,
       "D_sq_over_D_tri_asymp": 62,
       "markov_init_Lambda0_B1_EE10_eta1e-2": 478,
+      "direct_scaling_growing_x_B_over_eps_xc": "e*x + (c - 1/2)*log(x) + O(1) (c > 1/2)",
+      "direct_scaling_fixed_x_high_acc": "ln(B/eps)/W(ln(B/eps)/(e*x)) ~ ln(B/eps)/ln(ln(B/eps))",
+      "direct_scaling_c_asym_kappa1": "[-0.960264, -0.960263]",
+      "B3_nf2_direct_ex": "[43047.3525, 43047.3526]",
+      "B3_nf2_direct_c_eff": "[5.00248, 5.00249]",
+      "B3_nf2_direct_stirling_pred": "[43089.9315, 43089.9316]",
       "B1_YM_L8_a0.10_T1.0_nf0": {"g_a": "[1.86395233, 1.86395234]", "J": 139, "Delta": 19, "K_tilde": 2504, "err_upper": "1.26508e-4", "err_unshifted_upper": "1.26508e-4", "b_dense": 81, "b_reg": 102, "Q_dense": 124416, "Q_reg": 156672, "K_direct": 205, "direct_err_upper": "6.68318e-4", "b_dense_dir": 52, "b_reg_dir": 70, "Q_dense_dir": 79872, "Q_reg_dir": 107520},
       "B2_nf2_L16_a0.05_T2.0_nf2": {"g_a": "[1.72056124, 1.72056125]", "J": 889, "Delta": 23, "K_tilde": 19560, "err_upper": "1.04190e-4", "err_unshifted_upper": "1.04190e-4", "b_dense": 105, "b_reg": 126, "Q_dense": 1314816, "Q_reg": 1572864, "K_direct": 1230, "direct_err_upper": "8.21070e-4", "b_dense_dir": 73, "b_reg_dir": 94, "Q_dense_dir": 921600, "Q_reg_dir": 1179648},
       "B3_nf2_L1000_a0.01_T10.0_nf2": {"g_a": "[1.36737228, 1.36737229]", "J": 31673, "Delta": 35, "K_tilde": 1076884, "err_upper": "9.86727e-5", "err_unshifted_upper": "9.86727e-5", "b_dense": 151, "b_reg": 174, "Q_dense": 459000000000, "Q_reg": 528000000000, "K_direct": 43090, "direct_err_upper": "9.13339e-4", "b_dense_dir": 114, "b_reg_dir": 134, "Q_dense_dir": 348000000000, "Q_reg_dir": 408000000000, "K_50000_log10_err_upper": "-3235.7523"},
@@ -43,10 +49,16 @@
       "axial_25kp1_e2_8_minus_yao_delta_nA_L8_16_32_1000": [10, 12, 13, 13],
       "axial_16k_e2_8_minus_yao_delta_nA_L8_16_32_1000": [9, 12, 12, 12],
       "sl2r_eq59_linear_converges_to_O_squared": true,
+      "sl2r_spectral_fiber_scope": "self-adjoint O strongly commuting with x and p (A^b Pi^b is nonsymmetric)",
+      "sl2r_delta_neg_h_M12_M21": ["+2*sqrt(2)*lambda*(lambda^2-1)*h^(3/2)", "-2*sqrt(2)*lambda*(lambda^2-1)*h^(3/2)"],
+      "sl2r_order_classification": "formal orders (fixed-fiber SL(2,R) symplectic matrix order for constant-b0 and 5-factor formulas)",
+      "sl2r_shear_q_alpha_p": "exp(-i*q^2/(2*alpha)) conjugates x to x - q (max err 5.076e-14)",
+      "xp_nonsym_interior_err": "5.107e-15",
       "symmetric_5term_HO_id_err": "4.729e-14",
       "b_eq_e_c_eq_d_ordering_id_err": "8.327e-15",
       "b_eq_e_c_eq_d_finite_matrix_ordering_err": "2.287e-14",
       "symmetric_5term_ratio_0.02_to_0.01": "7.8234",
+      "symmetric_5term_alpha07_ratio_0.02_to_0.01": "7.7183",
       "cutoff_disturb_momentum_tail_ratio": "10.98"
     },
     "theorem5_cross_paradigm_and_fv": {
@@ -72,7 +84,7 @@
     "Does not bound fault-tolerant preparation costs for general physical hadron, nucleus, scattering, or thermal initial states; concrete zero-prep benchmarks use the strong-coupling vacuum |0> (Lambda_0 = 0), and general states retain epsilon_prep and Lambda_0 explicitly.",
     "Theorem 2's and 2b's sufficient dynamical truncation cutoffs (K_tilde = 1,076,884 and K_dir = 43,090 for B3-nf2) rely on worst-case operator-norm/Dyson-series bounds scaling with O((T_phys/a) ln(1/(a Lambda_QCD))) plus volume/accuracy dependence in Delta and margin above e*chi*|T_phys|; they are sufficient estimates, not lower bounds.",
     "The audited 12,288-row SU(3) heat-kernel archive is an illustrative static envelope and omits dynamical leakage, fermions, gauge fixing, gate synthesis, renormalization, discretization, and finite-volume errors.",
-    "Theorem 4b qubit counts are conditional resource estimates under the stated L^2 tail-allocation metric (non-commuting field and momentum projections disturb each other's cutoffs, and finite-register digitization errors epsilon_digit are not bounded); Theorem 4c identities are proved in canonical operator algebra (finite matrices require -[X_b,P_b][X_c,P_c]/2).",
+    "Theorem 4b qubit counts are conditional resource estimates under the stated L^2 tail-allocation metric (non-commuting field and momentum projections disturb each other's cutoffs, and finite-register digitization errors epsilon_digit are not bounded); Theorem 4c identities are proved in canonical operator algebra for self-adjoint O strongly commuting with x and p (A^b Pi^b is nonsymmetric), with evolution orders identified as formal orders / fixed-fiber SL(2,R) symplectic matrix orders (finite matrices require -[X_b,P_b][X_c,P_c]/2).",
     "Finite-volume RESOs numbers (arXiv:2506.06511v2) are single-mode fixed-regulator exponential factors exp(-L_phys Re sqrt(Delta)) without boost averaging, diagram prefactors, winding sums, non-scalar derivative insertions, or sums over effective-theory diagrams; non-perturbative finite-volume bounds and full QEC code-distance/magic-state-factory layouts remain open."
   ],
   "verification": {
@@ -82,7 +94,7 @@
     "data_archive": "data/pc12102_audit_summary.json.gz",
     "data_gz_sha256": "e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff",
     "data_raw_sha256": "7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9",
-    "tamper_tests_passed": 6
+    "tamper_tests_passed": 9
   },
   "references": [
     "https://arxiv.org/abs/2507.15840",

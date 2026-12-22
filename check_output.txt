@@ -15,6 +15,19 @@ PC-012102 Certified Verification Suite
      B3-g10  L=1000 a=0.01 g=10 T=10.0 nf=2: J=6480 Delta=35 K=220322 err<=2.22735e-5 (unsh<=2.22735e-5) b_d=133 b_r=150 Q_d=405000000000 Q_r=456000000000
        direct-Duhamel(2b): chi*T in [3239.9999,3240.0001] K_dir=8850 err<=8.09747e-4 b_d=95 b_r=118 Q_d=291000000000 Q_r=360000000000
      B3-nf2 direct-Duhamel K=50000: log10(err_upper)<=-3235.7523, b_d=115, b_r=134; Delta scaling: B3(eps=1e-12)=40, B3(L=10000)=39
+     direct-scaling(2b) B/eps=x^c, c_asym=ln(sqrt(e/(2pi))/(e-1)) in [-0.960264,-0.960263]; B3-nf2: e*x in [43047.3525,43047.3526], c_eff in [5.00248,5.00249], pred in [43089.9315,43089.9316]
+       x=  100 c=1: m_exact=274 m_geom=274 m-(ex+(c-1/2)lnx) in [-0.1308,-0.1307] pred_ceil=274
+       x=  100 c=2: m_exact=278 m_geom=278 m-(ex+(c-1/2)lnx) in [-0.7360,-0.7359] pred_ceil=278
+       x=  100 c=3: m_exact=283 m_geom=283 m-(ex+(c-1/2)lnx) in [-0.3412,-0.3411] pred_ceil=283
+       x= 1000 c=1: m_exact=2721 m_geom=2721 m-(ex+(c-1/2)lnx) in [-0.7358,-0.7357] pred_ceil=2721
+       x= 1000 c=2: m_exact=2728 m_geom=2728 m-(ex+(c-1/2)lnx) in [-0.6435,-0.6434] pred_ceil=2728
+       x= 1000 c=3: m_exact=2735 m_geom=2735 m-(ex+(c-1/2)lnx) in [-0.5513,-0.5512] pred_ceil=2735
+       x=10000 c=1: m_exact=27187 m_geom=27187 m-(ex+(c-1/2)lnx) in [-0.4235,-0.4234] pred_ceil=27187
+       x=10000 c=2: m_exact=27196 m_geom=27196 m-(ex+(c-1/2)lnx) in [-0.6338,-0.6337] pred_ceil=27196
+       x=10000 c=3: m_exact=27205 m_geom=27205 m-(ex+(c-1/2)lnx) in [-0.8442,-0.8441] pred_ceil=27205
+       fixed x=10, B/eps=1e1000: m_geom=706 LambertW=706.73 m/(ln(y)/lnln(y))=2.3737
+       fixed x=10, B/eps=1e10000: m_geom=4505 LambertW=4505.60 m/(ln(y)/lnln(y))=1.9652
+       fixed x=10, B/eps=1e100000: m_geom=32494 LambertW=32493.84 m/(ln(y)/lnln(y))=1.7424
 [T3] PASS  rows=12288/12288, K_err=0, b_err=0, max_tail_diff=0.000e+00, f64_dim_loss_K=232 (b=54)
      gz_sha256=e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff
      raw_sha256=7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9
@@ -33,7 +46,8 @@ PC-012102 Certified Verification Suite
      arb N=48 j=  63 t=0.316228 eps=0.1: K_cert=17 b=25
      arb N=48 j=2047 t=0.316228 eps=0.0001: K_cert=22 b=28
 [T4] PASS  pi^2/8 in [1.233700550136, 1.233700550137], suff_dE1=25/3 (Casimir=16/3), counts=[54, 364, 50, 8, 8, 17, 100, 15]
-     HO_id_err=4.729e-14, ord_id_err=8.327e-15, ord_fin_err=2.287e-14, S2_5term_ratio=7.8234, cutoff_disturb=10.98x
+     HO_id_err=4.729e-14, ord_id_err=8.327e-15, ord_fin_err=2.287e-14, S2_5term_ratio=7.8234, S2_alpha07_ratio=7.7183, shear_err=5.076e-14, xp_nonsym_err=5.107e-15, cutoff_disturb=10.98x
+     Delta=-h<0: M12=+2*sqrt(2)*lam*(lam^2-1)*h^(3/2), M21=-2*sqrt(2)*lam*(lam^2-1)*h^(3/2); M5_alpha rem3=Delta^3*lam^3*[[-4/3,2a],[-4/a,4/3]] (verified)
      L=   8: row_l1=10 l2 in [8.29085936,8.29085937] ratio in [1.20614758,1.20614759]
      L=  16: row_l1=36 l2 in [29.36529789,29.36529790] ratio in [1.22593682,1.22593683]
      L=  32: row_l1=136 l2 in [110.42214009,110.42214010] ratio in [1.23163706,1.23163707]
@@ -54,6 +68,6 @@ PC-012102 Certified Verification Suite
      RS Nrot_1e27_eps1e-3: [298.9735, 298.9736] T/rot
      RS Nrot_1e40_eps1e-3: [428.5287, 428.5288] T/rot
      RS Nrot_1e50_eps1e-3: [528.1865, 528.1866] T/rot
-[TAMPER] PASS  6/6 mutations rejected
+[TAMPER] PASS  9/9 mutations rejected
 [HYGIENE] PASS  privacy_hits=0 (scanned 7 files incl. gz), trailing_ws=0
-SUMMARY_JSON {"problem":"PC-012102","claim_type":"partial_result","status":"PASS","rows_verified":12288,"tamper_tests_passed":6,"privacy_hits":0,"trailing_ws":0,"data_gz_sha256":"e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff","data_raw_sha256":"7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9"}
+SUMMARY_JSON {"problem":"PC-012102","claim_type":"partial_result","status":"PASS","rows_verified":12288,"tamper_tests_passed":9,"privacy_hits":0,"trailing_ws":0,"data_gz_sha256":"e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff","data_raw_sha256":"7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9"}

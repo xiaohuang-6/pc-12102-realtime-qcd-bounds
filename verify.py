@@ -9,7 +9,8 @@ Verifies:
      shifted H' = H - C I with exact global-phase cancellation on the initial support,
      unshifted commutator check, rigorous block-commutator A_direct bound, sharper direct
      Duhamel comparison with P H P + Q H Q confirming K = 50,000 suffices for B3-nf2,
-     Markov initial cutoff, and concrete QCD benchmark points as sufficient estimates).
+     Markov initial cutoff, direct-cutoff Stirling scaling (Theorem 2b), and concrete
+     QCD benchmark points as sufficient estimates).
   3. Theorem 3: Complete audit of all 12,288 rows in data/pc12102_audit_summary.json.gz
      (exact SHA-256 integrity, grid completeness, exact integer link_qubits vs float64 loss
      threshold, exact certified k >= 801 heat-kernel tail upper bound using flint.arb,
@@ -31,7 +32,7 @@ Verifies:
      exact Eq. (6) complex square-root single-mode RESOs factor from arXiv:2506.06511v2
      with explicit scattering kinematics, Ross-Selinger 2016 log scaling).
   6. Privacy hygiene (no private paths, emails, usernames, account codes, or Slurm markers)
-     and deterministic tamper self-tests (6/6 rejected).
+     and deterministic tamper self-tests (9/9 rejected).
 """
 from __future__ import annotations
 
@@ -560,6 +561,123 @@ def verify_theorem2() -> dict:
 
     assert benchmarks[2]["K_tilde"] > 10 ** 6
     assert benchmarks[2]["K_direct"] < 50000
+
+    # 5. Direct-cutoff (Theorem 2b) Stirling scaling & finite geometric-tail checks
+    # With x = chi |T| and B = |T| ||H_off|| sqrt(N_links), retain U(m, x) = (x^m/m!)/(1 - x/(m+1))
+    # for m + 1 > x, and verify exact tail S(m, x) = sum_{n>=m} x^n/n! in log space.
+    def _direct_exact_log_tail(m_val: int, x_val: arb) -> arb:
+        assert m_val >= 0 and arb(m_val + 1) > x_val
+        log_t0 = arb(m_val) * x_val.log() - arb(m_val + 1).lgamma()
+        ratio_sum = arb(1)
+        term = arb(1)
+        n = m_val
+        while True:
+            n += 1
+            term = term * x_val / arb(n)
+            ratio_sum += term
+            # Certified geometric remainder bound on tail after index n:
+            rem = term * (x_val / arb(n + 1)) / (arb(1) - x_val / arb(n + 1))
+            if rem < ratio_sum * arb("1e-50"):
+                ratio_sum = ratio_sum + arb(rem.upper() / 2, rem.upper() / 2)
+                break
+        return log_t0 + ratio_sum.log()
+
+    def _direct_geom_log_ub(m_val: int, x_val: arb) -> arb:
+        assert m_val >= 0 and arb(m_val + 1) > x_val
+        return arb(m_val) * x_val.log() - arb(m_val + 1).lgamma() - (arb(1) - x_val / arb(m_val + 1)).log()
+
+    e_arb = arb(1).exp()
+    c_asym_arb = (e_arb / (2 * arb.pi())).sqrt().log() - (e_arb - 1).log()
+    c_asym_iv = list(arb_bounds(c_asym_arb, 6))
+    scaling_rows = []
+    for xv in [100, 1000, 10000]:
+        xa = arb(xv)
+        for cv in [1, 2, 3]:
+            target_log = -arb(cv) * xa.log()
+            lo = max(0, int(math.floor(xv)) + 1)
+            hi = max(lo + 32, int(math.e * xv) + 64)
+            while _direct_exact_log_tail(hi, xa) > target_log:
+                hi *= 2
+            l1, h1 = lo, hi
+            while l1 < h1:
+                mid = (l1 + h1) // 2
+                if _direct_exact_log_tail(mid, xa) <= target_log:
+                    h1 = mid
+                else:
+                    l1 = mid + 1
+            m_ex = l1
+            assert _direct_exact_log_tail(m_ex, xa) <= target_log
+            assert _direct_exact_log_tail(m_ex - 1, xa) > target_log
+
+            l2, h2 = lo, hi
+            while l2 < h2:
+                mid = (l2 + h2) // 2
+                if _direct_geom_log_ub(mid, xa) <= target_log:
+                    h2 = mid
+                else:
+                    l2 = mid + 1
+            m_gm = l2
+            assert _direct_geom_log_ub(m_gm, xa) <= target_log
+            assert _direct_geom_log_ub(m_gm - 1, xa) > target_log
+            assert m_ex <= m_gm
+
+            base = e_arb * xa + (arb(cv) - arb(1) / 2) * xa.log()
+            pred_exact = base + c_asym_arb
+            m_pred = arb_ceil_int(pred_exact)
+            assert m_ex == m_pred and m_gm == m_pred
+            margin_ex = arb(m_ex) - base
+            margin_gm = arb(m_gm) - base
+            assert arb(-1) < margin_ex < arb("0.1")
+            assert arb(-1) < margin_gm < arb("0.1")
+            scaling_rows.append({
+                "x": xv,
+                "c": cv,
+                "m_exact": m_ex,
+                "m_geom": m_gm,
+                "m_minus_ex_clogx": list(arb_bounds(margin_ex, 4)),
+                "m_pred_ceil": m_pred,
+            })
+
+    # Verify Regime B (fixed x = 10, B/eps -> inf): m ~ ln(B/eps) / W(ln(B/eps)/(e x)) ~ ln(B/eps) / ln ln(B/eps)
+    fixed_x_rows = []
+    xa_fix = arb(10)
+    for p10 in [1000, 10000, 100000]:
+        log_y = arb(p10) * arb(10).log()
+        lo, hi = 11, p10 * 10
+        while _direct_geom_log_ub(hi, xa_fix) > -log_y:
+            hi *= 2
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if _direct_geom_log_ub(mid, xa_fix) <= -log_y:
+                hi = mid
+            else:
+                lo = mid + 1
+        m_fx = lo
+        assert _direct_geom_log_ub(m_fx, xa_fix) <= -log_y
+        assert _direct_geom_log_ub(m_fx - 1, xa_fix) > -log_y
+        lny_f = float(log_y.mid().str(20, radius=False))
+        # Bisection solve m_w * ln(m_w / (e * 10)) = ln(y) (exact Lambert W branch)
+        a_b, b_b = math.e * 10.0 + 1e-6, max(100.0, lny_f * 2.0)
+        for _ in range(100):
+            mid_b = 0.5 * (a_b + b_b)
+            if mid_b * math.log(mid_b / (math.e * 10.0)) < lny_f:
+                a_b = mid_b
+            else:
+                b_b = mid_b
+        m_w = 0.5 * (a_b + b_b)
+        assert abs(m_fx / m_w - 1.0) < 0.002
+        fixed_x_rows.append({
+            "log10_BoE": p10,
+            "m_geom": m_fx,
+            "m_lambert_W": f"{m_w:.2f}",
+            "ratio_m_over_log_loglog": f"{m_fx / (lny_f / math.log(lny_f)):.4f}",
+        })
+    # Check B3-nf2 crossing against Stirling formula
+    BoE3 = pref3 / arb("1e-3")
+    c_eff_3 = BoE3.log() / chi3_T.log()
+    b3_pred = e_arb * chi3_T + (BoE3.log() - arb(1) / 2 * chi3_T.log()) + c_asym_arb
+    assert arb_ceil_int(b3_pred) == benchmarks[2]["K_direct"]
+
     return {
         "D_tri_418_exact": str(exact_D_tri(418)),
         "D_tri_418_bits": ceil_log2_int(exact_D_tri(418)),
@@ -570,6 +688,12 @@ def verify_theorem2() -> dict:
         "B3_nf2_K50000_b_reg": b3_50k_br,
         "B3_eps12_Delta": b3_tight_eps["Delta"],
         "B3_L10k_Delta": b3_big_vol["Delta"],
+        "B3_c_eff": list(arb_bounds(c_eff_3, 5)),
+        "B3_ex": list(arb_bounds(e_arb * chi3_T, 4)),
+        "B3_stirling_pred": list(arb_bounds(b3_pred, 4)),
+        "direct_c_asym": c_asym_iv,
+        "direct_scaling_rows": scaling_rows,
+        "direct_fixed_x_rows": fixed_x_rows,
         "markov_init_example_B1_EE10_eta1e2_Lambda0": Lam0_ex,
     }
 
@@ -901,7 +1025,18 @@ def verify_theorem4() -> dict:
     assert sp.simplify(s11 - (1 - 2 * D * lm ** 2)) == 0
     assert sp.simplify(s01 - (-2 * sp.sqrt(2) * lm * (lm ** 2 - 1) * D ** sp.Rational(3, 2))) == 0
     assert sp.simplify(s10 - (-2 * sp.sqrt(2) * lm * (lm ** 2 - 1) * D ** sp.Rational(3, 2))) == 0
-    # Verify exact limit (M_lin_err(T/N))^N -> diag(e^{2 lambda^2 T}, e^{-2 lambda^2 T}) numerically
+    # Literal linear extraction for Delta = -h < 0 (opposite off-diagonal signs: M12 > 0, M21 < 0 for lm > 1)
+    M_lin_neg = sp.simplify(Mx(lm * am) * Mp(lm * bm) * Mx(lm * cm) * Mp(lm * dm))
+    assert sp.simplify(M_lin_neg[0, 0] - (1 + lm ** 2 * (sp.exp(-2 * Dp) - 1))) == 0
+    n00 = sp.series(M_lin_neg[0, 0], Dp, 0, 2).removeO()
+    n11 = sp.series(M_lin_neg[1, 1], Dp, 0, 2).removeO()
+    n01 = sp.series(M_lin_neg[0, 1], Dp, 0, 2).removeO()
+    n10 = sp.series(M_lin_neg[1, 0], Dp, 0, 2).removeO()
+    assert sp.simplify(n00 - (1 - 2 * Dp * lm ** 2)) == 0
+    assert sp.simplify(n11 - (1 + 2 * Dp * lm ** 2)) == 0
+    assert sp.simplify(n01 - (2 * sp.sqrt(2) * lm * (lm ** 2 - 1) * Dp ** sp.Rational(3, 2))) == 0
+    assert sp.simplify(n10 - (-2 * sp.sqrt(2) * lm * (lm ** 2 - 1) * Dp ** sp.Rational(3, 2))) == 0
+    # Verify exact limit (M_lin_err(T/N))^N -> diag(e^{2 lambda^2 T}, e^{-2 lambda^2 T}) for T > 0 and T < 0
     T_test = 0.3
     for lam_v, tol in [(-1.0, 1e-6), (2.0, 2e-2)]:
         N_step = 200000
@@ -916,6 +1051,39 @@ def verify_theorem4() -> dict:
         true_target = np.diag([math.exp(2 * lam_v * T_test), math.exp(-2 * lam_v * T_test)])
         assert np.max(np.abs(prod - wrong_target)) < tol
         assert np.max(np.abs(prod - true_target)) > 1.0
+        # Delta = -h < 0 branch (T = -0.3)
+        av_m = (1 - math.exp(2 * dt)) / (2 * math.sqrt(2 * dt))
+        cv_m = (1 - math.exp(-2 * dt)) / (2 * math.sqrt(2 * dt))
+        dv_m = -math.exp(2 * dt) * bv
+        step_m = np.array([[1, 0], [-2 * lam_v * av_m, 1]]) @ np.array([[1, 2 * lam_v * bv], [0, 1]]) @ np.array([[1, 0], [-2 * lam_v * cv_m, 1]]) @ np.array([[1, 2 * lam_v * dv_m], [0, 1]])
+        prod_m = np.linalg.matrix_power(step_m, N_step)
+        wrong_m = np.diag([math.exp(-2 * lam_v ** 2 * T_test), math.exp(2 * lam_v ** 2 * T_test)])
+        true_m = np.diag([math.exp(-2 * lam_v * T_test), math.exp(2 * lam_v * T_test)])
+        assert np.max(np.abs(prod_m - wrong_m)) < tol
+        assert np.max(np.abs(prod_m - true_m)) > 1.0
+    # Verify exact fixed-fiber SL(2,R) symplectic matrix order for alpha-adjusted 5-factor formula:
+    # With q = alpha*p ([x, q] = i*alpha), shear exp(-i q^2/(2 alpha)) = exp(-i alpha p^2 / 2)
+    # conjugates x -> x - q and gives exact leading O(Delta^3) remainder Delta^3 lambda^3 [[-4/3, 2 alpha], [-4/alpha, 4/3]].
+    alpha_s = sp.symbols("alpha", real=True, nonzero=True)
+    M5_alpha = (
+        Mx(D * lm / (2 * alpha_s))
+        * Mp(D * alpha_s * lm / 2)
+        * Mp(alpha_s / 2)
+        * Mx(-D * lm / alpha_s)
+        * Mp(-alpha_s / 2)
+        * Mp(D * alpha_s * lm / 2)
+        * Mx(D * lm / (2 * alpha_s))
+    )
+    assert sp.simplify(M5_alpha.det() - 1) == 0
+    expected_rem3 = sp.Matrix([
+        [-sp.Rational(4, 3) * D ** 3 * lm ** 3, 2 * alpha_s * D ** 3 * lm ** 3],
+        [-4 * D ** 3 * lm ** 3 / alpha_s, sp.Rational(4, 3) * D ** 3 * lm ** 3],
+    ])
+    for i in range(2):
+        for j in range(2):
+            targ = sp.exp(2 * D * lm) if (i, j) == (0, 0) else (sp.exp(-2 * D * lm) if (i, j) == (1, 1) else 0)
+            rem3 = sp.series(M5_alpha[i, j] - targ, D, 0, 4).removeO()
+            assert sp.simplify(rem3 - expected_rem3[i, j]) == 0
     # Exact constant-b0 identity (zero singularity at lambda=0)
     a_b0 = (1 - sp.exp(-2 * D * lm)) / (4 * b0)
     c_b0 = (1 - sp.exp(2 * D * lm)) / (4 * b0)
@@ -951,6 +1119,44 @@ def verify_theorem4() -> dict:
         U_s2 = A_m @ B_m @ C_m @ B_m @ A_m
         errs_s2.append(float(np.linalg.norm((U_s2 - U_ex) @ psi0)))
     assert errs_s2[1] / errs_s2[2] > 7.5
+    # Verify adjusted shear exp(-i q^2/(2 alpha)) for q = alpha p ([x, q] = i alpha)
+    # conjugates x -> x - q and x^2 -> (x - q)^2, plus canonical rescaling x~ = x/sqrt(alpha), p~ = sqrt(alpha) p
+    max_shear_err = 0.0
+    for av in [0.35, -0.7, 0.7]:
+        Q_op = av * P
+        Uq = la.expm(-1j * (Q_op @ Q_op) / (2.0 * av))
+        cx = Uq @ X @ Uq.conj().T
+        cx2 = Uq @ (X @ X) @ Uq.conj().T
+        ex = float(np.max(np.abs((cx - (X - Q_op))[:15, :15])))
+        ex2 = float(np.max(np.abs((cx2 - (X - Q_op) @ (X - Q_op))[:15, :15])))
+        eid = float(np.max(np.abs(((X @ X + Q_op @ Q_op - cx2) / av - (X @ P + P @ X))[:15, :15])))
+        max_shear_err = max(max_shear_err, ex, ex2, eid)
+        assert ex < 1e-12 and ex2 < 1e-12 and eid < 1e-12
+        if av > 0:
+            Xt = X / math.sqrt(av)
+            Pt = math.sqrt(av) * P
+            Upt = la.expm(-0.5j * Pt @ Pt)
+            ec = float(np.max(np.abs((Xt @ Xt + Pt @ Pt - Upt @ (Xt @ Xt) @ Upt.conj().T - (X @ P + P @ X))[:15, :15])))
+            assert ec < 1e-12
+    # Check adjusted 5-factor O(Delta^3) convergence on HO vacuum for alpha = 0.7, O = -2
+    av_t = 0.7
+    Q_t = av_t * P
+    Uq_t = la.expm(-1j * (Q_t @ Q_t) / (2.0 * av_t))
+    errs_s2_a = []
+    for Dv in [0.04, 0.02, 0.01]:
+        ov = -2.0
+        U_ex = la.expm(-1j * Dv * ov * (X @ P + P @ X))
+        A_m = la.expm(-0.5j * (Dv / av_t) * ov * (X @ X))
+        B_m = la.expm(-0.5j * (Dv / av_t) * ov * (Q_t @ Q_t))
+        C_m = Uq_t @ la.expm(1j * (Dv / av_t) * ov * (X @ X)) @ Uq_t.conj().T
+        U_s2_a = A_m @ B_m @ C_m @ B_m @ A_m
+        errs_s2_a.append(float(np.linalg.norm((U_s2_a - U_ex) @ psi0)))
+    assert errs_s2_a[1] / errs_s2_a[2] > 7.5
+    # Verify A^b Pi^b is nonsymmetric: (X P)^dag - X P = -i I on canonical interior
+    XP_op = X @ P
+    nonsym_err = float(np.max(np.abs((XP_op.conj().T - XP_op + 1j * np.eye(M_ho))[:15, :15])))
+    assert nonsym_err < 1e-13
+    assert float(np.max(np.abs((XP_op.conj().T - XP_op)[:15, :15]))) > 0.99
     # Exact noncommutative two-mode ordering identity (no assumption [X_b, P_b] = i I):
     # (X_b P_c)(X_c P_b) + (X_c P_b)(X_b P_c) = 1/2 (X_b P_b + P_b X_b)(X_c P_c + P_c X_c) - 1/2 [X_b, P_b][X_c, P_c].
     # Check symbolically via noncommutative SymPy algebra:
@@ -1079,6 +1285,9 @@ def verify_theorem4() -> dict:
         "ordering_identity_err": f"{ord_err:.3e}",
         "ordering_finite_matrix_err": f"{ord_fin_err:.3e}",
         "s2_5term_error_ratio_002_to_001": f"{errs_s2[1] / errs_s2[2]:.4f}",
+        "s2_5term_alpha07_ratio_002_to_001": f"{errs_s2_a[1] / errs_s2_a[2]:.4f}",
+        "shear_q_alpha_max_err": f"{max_shear_err:.3e}",
+        "xp_nonsym_err": f"{nonsym_err:.3e}",
         "cutoff_disturb_ratio": f"{tail_after_PA / tail_orig:.2f}",
         "axial_qubit_table": axial_table,
     }
@@ -1208,7 +1417,7 @@ def check_privacy(paths: list[Path]) -> dict:
 
 
 def run_tamper_tests() -> int:
-    """Verify 6 independent tamper mutations are strictly rejected."""
+    """Verify 9 independent tamper mutations are strictly rejected."""
     passed = 0
 
     # T1: Corrupted gz SHA-256 must fail
@@ -1255,7 +1464,46 @@ def run_tamper_tests() -> int:
         assert len(res["hits"]) == 2
         passed += 1
 
-    assert passed == 6
+    # T7: Wrong direct-cutoff margin log(B/eps)/loglog(B/eps) must fail for growing x with B/eps = x^c (x=10000, c=2)
+    try:
+        xv_t, cv_t = 10000, 2
+        margin_true = 27196 - math.e * xv_t
+        ln_y_t = cv_t * math.log(xv_t)
+        margin_wrong = ln_y_t / math.log(ln_y_t)
+        assert abs(margin_true - margin_wrong) < 1.0
+    except AssertionError:
+        passed += 1
+
+    # T8: Wrong Delta = -h < 0 off-diagonal sign (same sign for M12 and M21) must fail
+    try:
+        h_t = sp.symbols("h_t", positive=True)
+        lm_t = sp.symbols("lm_t", real=True)
+        Mx_t = lambda s: sp.Matrix([[1, 0], [-2 * s, 1]])
+        Mp_t = lambda s: sp.Matrix([[1, 2 * s], [0, 1]])
+        bm_t = sp.sqrt(h_t / 2)
+        am_t = (1 - sp.exp(2 * h_t)) / (2 * sp.sqrt(2 * h_t))
+        cm_t = (1 - sp.exp(-2 * h_t)) / (2 * sp.sqrt(2 * h_t))
+        dm_t = -sp.exp(2 * h_t) * sp.sqrt(h_t / 2)
+        Mn_t = sp.simplify(Mx_t(lm_t * am_t) * Mp_t(lm_t * bm_t) * Mx_t(lm_t * cm_t) * Mp_t(lm_t * dm_t))
+        n01_t = sp.series(Mn_t[0, 1], h_t, 0, 2).removeO()
+        n10_t = sp.series(Mn_t[1, 0], h_t, 0, 2).removeO()
+        assert sp.simplify(n01_t - n10_t) == 0
+    except AssertionError:
+        passed += 1
+
+    # T9: Unadjusted shear exp(-i q^2 / 2) for q = alpha p (alpha = 0.35) must fail to conjugate x to x - q
+    try:
+        M_t = 40
+        a_t = np.diag(np.sqrt(np.arange(1, M_t)), 1)
+        X_t = (a_t + a_t.T) / math.sqrt(2.0)
+        P_t = 1j * (a_t.T - a_t) / math.sqrt(2.0)
+        Q_t = 0.35 * P_t
+        U_bad = la.expm(-0.5j * (Q_t @ Q_t))
+        assert np.max(np.abs((U_bad @ X_t @ U_bad.conj().T - (X_t - Q_t))[:10, :10])) < 1e-6
+    except AssertionError:
+        passed += 1
+
+    assert passed == 9
     return passed
 
 
@@ -1296,6 +1544,20 @@ def main() -> int:
         f"b_d={r2['B3_nf2_K50000_b_dense']}, b_r={r2['B3_nf2_K50000_b_reg']}; "
         f"Delta scaling: B3(eps=1e-12)={r2['B3_eps12_Delta']}, B3(L=10000)={r2['B3_L10k_Delta']}"
     )
+    print(
+        f"     direct-scaling(2b) B/eps=x^c, c_asym=ln(sqrt(e/(2pi))/(e-1)) in [{r2['direct_c_asym'][0]},{r2['direct_c_asym'][1]}]; "
+        f"B3-nf2: e*x in [{r2['B3_ex'][0]},{r2['B3_ex'][1]}], c_eff in [{r2['B3_c_eff'][0]},{r2['B3_c_eff'][1]}], pred in [{r2['B3_stirling_pred'][0]},{r2['B3_stirling_pred'][1]}]"
+    )
+    for sr in r2["direct_scaling_rows"]:
+        print(
+            f"       x={sr['x']:5d} c={sr['c']}: m_exact={sr['m_exact']} m_geom={sr['m_geom']} "
+            f"m-(ex+(c-1/2)lnx) in [{sr['m_minus_ex_clogx'][0]},{sr['m_minus_ex_clogx'][1]}] pred_ceil={sr['m_pred_ceil']}"
+        )
+    for fr in r2["direct_fixed_x_rows"]:
+        print(
+            f"       fixed x=10, B/eps=1e{fr['log10_BoE']}: m_geom={fr['m_geom']} "
+            f"LambertW={fr['m_lambert_W']} m/(ln(y)/lnln(y))={fr['ratio_m_over_log_loglog']}"
+        )
 
     r3 = verify_theorem3_and_archive()
     print(f"[T3] PASS  rows={r3['rows_verified']}/12288, K_err=0, b_err=0, max_tail_diff={r3['max_tail_diff']}, f64_dim_loss_K={r3['first_float64_dim_loss_K']} (b=54)")
@@ -1311,7 +1573,8 @@ def main() -> int:
 
     r4 = verify_theorem4()
     print(f"[T4] PASS  pi^2/8 in [{r4['pi2_over_8'][0]}, {r4['pi2_over_8'][1]}], suff_dE1={r4['suff_dE1_coeff']} (Casimir={r4['casimir_dE1_coeff']}), counts={r4['su3_counts_verified']}")
-    print(f"     HO_id_err={r4['ho_identity_err']}, ord_id_err={r4['ordering_identity_err']}, ord_fin_err={r4['ordering_finite_matrix_err']}, S2_5term_ratio={r4['s2_5term_error_ratio_002_to_001']}, cutoff_disturb={r4['cutoff_disturb_ratio']}x")
+    print(f"     HO_id_err={r4['ho_identity_err']}, ord_id_err={r4['ordering_identity_err']}, ord_fin_err={r4['ordering_finite_matrix_err']}, S2_5term_ratio={r4['s2_5term_error_ratio_002_to_001']}, S2_alpha07_ratio={r4['s2_5term_alpha07_ratio_002_to_001']}, shear_err={r4['shear_q_alpha_max_err']}, xp_nonsym_err={r4['xp_nonsym_err']}, cutoff_disturb={r4['cutoff_disturb_ratio']}x")
+    print("     Delta=-h<0: M12=+2*sqrt(2)*lam*(lam^2-1)*h^(3/2), M21=-2*sqrt(2)*lam*(lam^2-1)*h^(3/2); M5_alpha rem3=Delta^3*lam^3*[[-4/3,2a],[-4/a,4/3]] (verified)")
     for g in r4["greens_checks"]:
         print(f"     L={g['L']:4d}: row_l1={g['row_l1_exact']} l2 in [{g['l2_norm'][0]},{g['l2_norm'][1]}] ratio in [{g['ratio_l1_over_l2'][0]},{g['ratio_l1_over_l2'][1]}]")
     for a in r4["axial_qubit_table"]:
@@ -1337,7 +1600,7 @@ def main() -> int:
         print(f"     RS {k}: [{v[0]}, {v[1]}] T/rot")
 
     tampers = run_tamper_tests()
-    print(f"[TAMPER] PASS  {tampers}/6 mutations rejected")
+    print(f"[TAMPER] PASS  {tampers}/9 mutations rejected")
 
     deliverables = [
         ROOT / "README.md",
