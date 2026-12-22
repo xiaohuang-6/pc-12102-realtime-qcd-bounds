@@ -6,10 +6,15 @@ PC-012102 Certified Verification Suite
      eps=1e-3: hadamard_R2=29,511,036  direct_R3/2=16,599,958
      eps=1e-4: hadamard_R2=2,951,103,564  direct_R3/2=1,659,995,755
 [T2] PASS  D_tri(418)=1018242071164432555 (b=60), D_sq/D_tri-> 62, init_Lam0(B1,E_E=10,eta=1e-2)=478
-     B1-YM   L=   8 a=0.10 g=[1.86395233,1.86395234] T=1.0 nf=0: J=139 Delta=19 K=2504 err<=1.26508e-4 b_d=81 b_r=102 Q_d=124416 Q_r=156672
-     B2-nf2  L=  16 a=0.05 g=[1.72056124,1.72056125] T=2.0 nf=2: J=889 Delta=23 K=19560 err<=1.04190e-4 b_d=105 b_r=126 Q_d=1314816 Q_r=1572864
-     B3-nf2  L=1000 a=0.01 g=[1.36737228,1.36737229] T=10.0 nf=2: J=31673 Delta=35 K=1076884 err<=9.86727e-5 b_d=151 b_r=174 Q_d=459000000000 Q_r=528000000000
-     B3-g10  L=1000 a=0.01 g=10 T=10.0 nf=2: J=6480 Delta=35 K=220322 err<=2.22735e-5 b_d=133 b_r=150 Q_d=405000000000 Q_r=456000000000
+     B1-YM   L=   8 a=0.10 g=[1.86395233,1.86395234] T=1.0 nf=0: J=139 Delta=19 K=2504 err<=1.26508e-4 (unsh<=1.26508e-4) b_d=81 b_r=102 Q_d=124416 Q_r=156672
+       direct-Duhamel(2b): chi*T in [69.0782,69.0783] K_dir=205 err<=6.68318e-4 b_d=52 b_r=70 Q_d=79872 Q_r=107520
+     B2-nf2  L=  16 a=0.05 g=[1.72056124,1.72056125] T=2.0 nf=2: J=889 Delta=23 K=19560 err<=1.04190e-4 (unsh<=1.04190e-4) b_d=105 b_r=126 Q_d=1314816 Q_r=1572864
+       direct-Duhamel(2b): chi*T in [444.2880,444.2881] K_dir=1230 err<=8.21070e-4 b_d=73 b_r=94 Q_d=921600 Q_r=1179648
+     B3-nf2  L=1000 a=0.01 g=[1.36737228,1.36737229] T=10.0 nf=2: J=31673 Delta=35 K=1076884 err<=9.86727e-5 (unsh<=9.86727e-5) b_d=151 b_r=174 Q_d=459000000000 Q_r=528000000000
+       direct-Duhamel(2b): chi*T in [15836.2359,15836.2360] K_dir=43090 err<=9.13339e-4 b_d=114 b_r=134 Q_d=348000000000 Q_r=408000000000
+     B3-g10  L=1000 a=0.01 g=10 T=10.0 nf=2: J=6480 Delta=35 K=220322 err<=2.22735e-5 (unsh<=2.22735e-5) b_d=133 b_r=150 Q_d=405000000000 Q_r=456000000000
+       direct-Duhamel(2b): chi*T in [3239.9999,3240.0001] K_dir=8850 err<=8.09747e-4 b_d=95 b_r=118 Q_d=291000000000 Q_r=360000000000
+     B3-nf2 direct-Duhamel K=50000: log10(err_upper)<=-3235.7523, b_d=115, b_r=134; Delta scaling: B3(eps=1e-12)=40, B3(L=10000)=39
 [T3] PASS  rows=12288/12288, K_err=0, b_err=0, max_tail_diff=0.000e+00, f64_dim_loss_K=232 (b=54)
      gz_sha256=e8937b657d5b1ead692e1972560f96ec8e7894879888d9883978ff3faefa2dff
      raw_sha256=7ce7d559b2480f135c0707fd5bcec7ad46b9709dfc004501e5874cca27654ce9
@@ -27,21 +32,24 @@ PC-012102 Certified Verification Suite
      arb N=48 j=1984 t=0.001 eps=0.0001: K_cert=418 b=60
      arb N=48 j=  63 t=0.316228 eps=0.1: K_cert=17 b=25
      arb N=48 j=2047 t=0.316228 eps=0.0001: K_cert=22 b=28
-[T4] PASS  pi^2/8 in [1.233700550136, 1.233700550137], sharp_dE1=25/3, counts=[54, 364, 50, 8, 8, 17, 100, 15]
-     HO_id_err=4.729e-14, ord_id_err=8.327e-15, S2_5term_ratio=7.8234
+[T4] PASS  pi^2/8 in [1.233700550136, 1.233700550137], suff_dE1=25/3 (Casimir=16/3), counts=[54, 364, 50, 8, 8, 17, 100, 15]
+     HO_id_err=4.729e-14, ord_id_err=8.327e-15, ord_fin_err=2.287e-14, S2_5term_ratio=7.8234, cutoff_disturb=10.98x
      L=   8: row_l1=10 l2 in [8.29085936,8.29085937] ratio in [1.20614758,1.20614759]
      L=  16: row_l1=36 l2 in [29.36529789,29.36529790] ratio in [1.22593682,1.22593683]
      L=  32: row_l1=136 l2 in [110.42214009,110.42214010] ratio in [1.23163706,1.23163707]
      L=1000: row_l1=125250 l2 in [101524.01066418,101524.01066419] ratio in [1.23369830,1.23369831]
-     axial L=   8 g=1.9 eps=1e-2: nA_yao=43 nA_infid=44 nA_L2=53 (delta=+10)
-     axial L=  16 g=1.5 eps=1e-3: nA_yao=55 nA_infid=55 nA_L2=67 (delta=+12)
-     axial L=  32 g=1.3 eps=1e-3: nA_yao=63 nA_infid=64 nA_L2=76 (delta=+13)
-     axial L=1000 g=1.0 eps=1e-3: nA_yao=107 nA_infid=108 nA_L2=120 (delta=+13)
+     axial L=   8 g=1.9 eps=1e-2: nA_yao=43 nA_infid=44 nA_25_kp1_e2/8=53 (+10) nA_25_k_e2/8=53 nA_16_k_e2/8=52 (+9) nA_16_k_e2/16=53
+     axial L=  16 g=1.5 eps=1e-3: nA_yao=55 nA_infid=55 nA_25_kp1_e2/8=67 (+12) nA_25_k_e2/8=67 nA_16_k_e2/8=67 (+12) nA_16_k_e2/16=68
+     axial L=  32 g=1.3 eps=1e-3: nA_yao=63 nA_infid=64 nA_25_kp1_e2/8=76 (+13) nA_25_k_e2/8=76 nA_16_k_e2/8=75 (+12) nA_16_k_e2/16=76
+     axial L=1000 g=1.0 eps=1e-3: nA_yao=107 nA_infid=108 nA_25_kp1_e2/8=120 (+13) nA_25_k_e2/8=120 nA_16_k_e2/8=119 (+12) nA_16_k_e2/16=120
 [T5] PASS  DS26 hop=[13872, 9248, 75] plaq=[1470021852266496, 290374686867456, 1062882]
      R_quoted in [1383052730.469135,1383052730.469136], R_q^(3/2) in [5.143492460e+13 .. 5.143492461e+13]
      R_tight  in [273195601.080323,273195601.080324], R_t^(3/2) in [4.515548936e+12 .. 4.515548937e+12]
      RESOs m_pi*10fm in [7.07305152,7.07305153], exp(-m_pi*10fm)<=8.47643e-4
-     RESOs L(exp<=1e-3): mpi->[9.766301,9.766302] fm, 10MeV->[136.308649,136.308650] fm
+     RESOs subthr L(exp<=1e-3): mpi->[9.766301,9.766302] fm
+     RESOs hyp(M=2m_pi,eps=2m_pi*10MeV,Ecm in [624.1777,624.1778] MeV): Re sqrt(Delta) in [4.999198,4.999199] MeV, fac@136.308649fm in [0.031640,0.031641], L(1e-3) in [272.661014,272.661015] fm
+     RESOs thr(s=4m_pi^2,u=1/2): Re sqrt(-i eps) in [37.359120,37.359121] MeV, L(1e-3) in [36.486043,36.486044] fm
+     RESOs Fig3(s=(2.5m_pi)^2,eps=0.1m_pi^2,u=1/2): Re sqrt(Delta) in [9.268432,9.268433] MeV, L(1e-3) in [147.067641,147.067642] fm
      RS Nrot_1e10_eps1e-3: [129.5551, 129.5552] T/rot
      RS Nrot_1e27_eps1e-3: [298.9735, 298.9736] T/rot
      RS Nrot_1e40_eps1e-3: [428.5287, 428.5288] T/rot
